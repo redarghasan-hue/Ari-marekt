@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ari Market، دوکانی خۆراکی تازە. میوە و سەوزە، شیرەمەنی، ماددە سەرەکییەکان و زیاتر. داواکاری بە واتسئاپ.">
+<meta name="description" content="Ari Market، دوکانی خۆراکی تازە. شیرەمەنی، ماددە سەرەکییەکان، چیپس و بسکویت و زیاتر. داواکاری بە واتسئاپ.">
 <meta name="theme-color" content="#B8481A">
 <meta property="og:title" content="Ari Market">
 <meta property="og:description" content="دوکانی خۆراکی تازە. داواکاری بە واتسئاپ.">
@@ -166,7 +166,9 @@ footer a { color: var(--accent); font-weight: 700; }
 
 .card .pic { position: relative; }
 .badge { position: absolute; top: 10px; inset-inline-start: 10px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 0 12px; font-size: 0.8rem; font-weight: 700; }
-.card.sold .pic svg { opacity: 0.45; }
+.card.sold .pic svg, .card.sold .pic img { opacity: 0.45; }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 .add:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .adm { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 14px; }
 .adm button { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 2px 8px; font-size: 0.85rem; }
@@ -210,7 +212,7 @@ footer a { color: var(--accent); font-weight: 700; }
   <section class="wrap hero">
     <div>
       <h1>هەموو پێداویستییەکانی ماڵەوە، <em>تازە و بە نرخی باش.</em></h1>
-      <p>برنج، ڕۆن، شیر، میوە و سەوزە و زیاتر. ئەوەی پێویستتە هەڵیبژێرە و داواکارییەکەت بە واتسئاپ بۆمان بنێرە.</p>
+      <p>برنج، ڕۆن، شیر، هێلکە، چیپس و بسکویت و زیاتر. ئەوەی پێویستتە هەڵیبژێرە و داواکارییەکەت بە واتسئاپ بۆمان بنێرە.</p>
       <ul class="facts">
         <li>کاڵای تازە</li>
         <li>نرخی گونجاو</li>
@@ -242,7 +244,7 @@ footer a { color: var(--accent); font-weight: 700; }
 
   <section class="wrap info">
     <div><h2>چۆن داواکاری دەکەیت</h2><p>بەرهەمەکان بخە ناو سەبەتەکەوە، ناوەکەت بنووسە و دوگمەی «بە واتسئاپ داواکاری بنێرە» دابگرە. نرخ و کاتی وەرگرتن بۆت پشتڕاست دەکەینەوە.</p></div>
-    <div><h2>تازەیی</h2><p>میوە و سەوزە و شیرەمەنی هەر ڕۆژ تازە دەهێنرێن. بەرواری بەسەرچوون لەسەر هەموو کاڵاکان دیارە.</p></div>
+    <div><h2>تازەیی</h2><p>شیرەمەنی و هێلکە هەر ڕۆژ تازە دەهێنرێن. بەرواری بەسەرچوون لەسەر هەموو کاڵاکان دیارە.</p></div>
     <div><h2>گەیاندن</h2><p>لە ناوچەی 2.5 کم دەوروبەری دوکانەکەمان دەگەیەنین. دەتوانیت لە دوکانیش وەریبگریت.</p></div>
     <div><h2>پارەدان</h2><p>پارە بە کاش لە کاتی وەرگرتن یان گەیاندندا دەدرێت.</p></div>
   </section>
@@ -314,10 +316,6 @@ var SUPABASE_ANON_KEY = "sb_publishable_PgeKOooaTy_kW0XsKfADJg_qNjFWd9O";
 
 var CAT_ALL = "هەموو";
 var DEFAULT_PRODUCTS = [
-  { id: "tamata", name: "تەماتە", unit: "1 کگم", price: 1500, cat: "میوە و سەوزە", color: "#C23B3B", desc: "تەماتەی تازە، گونجاو بۆ سەلاتە و چێشت." },
-  { id: "piaz", name: "پیاز", unit: "1 کگم", price: 1000, cat: "میوە و سەوزە", color: "#B07A8A", desc: "پیازی وشک، بۆ هەموو چێشتێک." },
-  { id: "sev", name: "سێو", unit: "1 کگم", price: 3000, cat: "میوە و سەوزە", color: "#8FA64B", desc: "سێوی ئەندازەی مامناوەند، ڕووت و شیرین." },
-  { id: "prtqal", name: "پرتەقاڵ", unit: "1 کگم", price: 2500, cat: "میوە و سەوزە", color: "#E58A2B", desc: "پڕ لە ئاو، گونجاو بۆ شەربەت." },
   { id: "shir", name: "شیر", unit: "1 لیتر", price: 1500, cat: "شیرەمەنی و هێلکە", color: "#8BA7C7", desc: "شیری تەواو، بۆ خواردنەوە و چێشت." },
   { id: "mast", name: "ماست", unit: "1 کگم", price: 3500, cat: "شیرەمەنی و هێلکە", color: "#7C9DB5", desc: "ماستی سروشتی، بێ شەکر." },
   { id: "penir", name: "پەنیری سپی", unit: "500 گم", price: 5500, cat: "شیرەمەنی و هێلکە", color: "#C9B27A", desc: "پەنیری نەرم بۆ نانی بەیانی." },
@@ -398,7 +396,7 @@ function renderGrid() {
         '<button type="button" class="danger" data-del="' + esc(p.id) + '">سڕینەوە</button></div>'
       : "";
     return '<article class="card' + (p.soldOut ? " sold" : "") + '">' +
-      '<div class="pic" style="background:' + c + '33">' + (p.soldOut ? '<span class="badge">تەواو بووە</span>' : "") + jar(c) + "</div>" +
+      '<div class="pic" style="background:' + c + '33">' + (p.soldOut ? '<span class="badge">تەواو بووە</span>' : "") + (/^https:\/\//.test(p.image || "") ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : jar(c)) + "</div>" +
       '<div class="body"><h3>' + esc(p.name) + "</h3>" +
       '<p class="desc">' + esc(p.desc) + "</p>" +
       '<div class="meta"><span class="price">' + money(p.price) + " <small>" + esc(p.unit) + "</small></span>" + addBtn + "</div>" +
@@ -535,7 +533,7 @@ function initStore() {
 
 /* ===== Daten laden ===== */
 function normalize(r) {
-  return { id: r.id, name: r.name, unit: r.unit || "", price: Number(r.price) || 0, cat: r.cat || "", color: r.color, desc: r.descr || "", soldOut: !!r.sold_out, sort: r.sort || 0 };
+  return { id: r.id, name: r.name, unit: r.unit || "", price: Number(r.price) || 0, cat: r.cat || "", color: r.color, desc: r.descr || "", soldOut: !!r.sold_out, sort: r.sort || 0, image: r.image_url || "" };
 }
 async function loadProducts() {
   if (!sb) { products = DEFAULT_PRODUCTS.map(function (p) { return Object.assign({ soldOut: false, sort: 0 }, p); }); return; }
@@ -586,15 +584,55 @@ function openProductForm(id) {
     '<datalist id="pcats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
     '<label for="pcolor">ڕەنگ<input id="pcolor" type="color" value="' + esc(safeColor(p.color)) + '"></label>' +
     '<label for="pdesc">وەسف<textarea id="pdesc">' + esc(p.desc) + "</textarea></label>" +
+    '<label for="pimg">وێنە (دەتوانیت وێنە بگریت یان لە گەلەری هەڵیبژێریت)<input id="pimg" type="file" accept="image/*"></label>' +
+    (p.image ? '<img class="thumb" src="' + esc(p.image) + '" alt=""><label class="chk" for="pnoimg"><input id="pnoimg" type="checkbox"> وێنەکە لابە</label>' : "") +
     '<label class="chk" for="psold"><input id="psold" type="checkbox"' + (p.soldOut ? " checked" : "") + "> تەواو بووە</label>" +
     '<p class="err" id="perr" hidden></p>' +
-    '<button class="order" type="submit">پاشەکەوتکردن</button>' +
+    '<button class="order" id="psave" type="submit">پاشەکەوتکردن</button>' +
     '<button class="ghost" type="button" data-close>داخستن</button></form>');
+}
+function resizeImage(file, max) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { if (b) resolve(b); else reject(new Error("blob")); }, "image/jpeg", 0.82);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("img")); };
+    img.src = url;
+  });
+}
+async function uploadImage(file) {
+  var blob = await resizeImage(file, 900);
+  var path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+  var res = await sb.storage.from("product-images").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+  if (res.error) throw res.error;
+  return sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+}
+function dropImage(url) {
+  var i = (url || "").indexOf("/product-images/");
+  if (i < 0) return;
+  try { sb.storage.from("product-images").remove([url.slice(i + 16)]); } catch (e) {}
 }
 async function saveProduct(id) {
   var err = $("perr"); err.hidden = true;
   var row = { name: $("pname").value.trim(), unit: $("punit").value.trim(), price: Number($("pprice").value), cat: $("pcat").value.trim(), color: safeColor($("pcolor").value), descr: $("pdesc").value.trim(), sold_out: $("psold").checked };
   if (!row.name || !isFinite(row.price) || row.price < 0 || !row.cat) { err.textContent = "ناو، نرخ و جۆر پێویستن."; err.hidden = false; return; }
+  var old = id ? find(id) : null, oldImg = old ? old.image : "";
+  var file = $("pimg").files[0], noImg = $("pnoimg") && $("pnoimg").checked;
+  var btn = $("psave"); btn.disabled = true; btn.textContent = "...";
+  var newUrl = "";
+  try {
+    if (file) { newUrl = await uploadImage(file); row.image_url = newUrl; }
+    else if (noImg) { row.image_url = ""; }
+  } catch (e) {
+    err.textContent = "وێنەکە بار نەکرا. دڵنیابە بەشی وێنە لە Supabase ڕێکخراوە."; err.hidden = false;
+    btn.disabled = false; btn.textContent = "پاشەکەوتکردن"; return;
+  }
   var res;
   if (id) { res = await sb.from("products").update(row).eq("id", id); }
   else {
@@ -602,7 +640,13 @@ async function saveProduct(id) {
     row.sort = max + 1;
     res = await sb.from("products").insert(row);
   }
-  if (res.error) { err.textContent = "پاشەکەوت نەکرا. دووبارە بچۆ ژوورەوە و هەوڵ بدەرەوە."; err.hidden = false; return; }
+  if (res.error) {
+    err.textContent = "پاشەکەوت نەکرا. دووبارە بچۆ ژوورەوە و هەوڵ بدەرەوە."; err.hidden = false;
+    btn.disabled = false; btn.textContent = "پاشەکەوتکردن";
+    if (newUrl) dropImage(newUrl);
+    return;
+  }
+  if ((file || noImg) && oldImg) dropImage(oldImg);
   closeModal(); toast("پاشەکەوت کرا"); await refresh();
 }
 async function toggleSold(id) {
@@ -612,8 +656,10 @@ async function toggleSold(id) {
   await refresh();
 }
 async function deleteProduct(id) {
+  var gone = find(id);
   var res = await sb.from("products").delete().eq("id", id);
   if (res.error) { toast("سڕینەوە نەکرا"); return; }
+  if (gone && gone.image) dropImage(gone.image);
   toast("سڕایەوە"); await refresh();
 }
 
