@@ -89,7 +89,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; padding-bottom: 56px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.card .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.card .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; overflow: hidden; min-height: 0; }
 .card .pic svg { width: 46%; height: auto; }
 .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .card h3 { font-size: 1.15rem; font-weight: 700; }
@@ -123,7 +123,7 @@ footer { padding-block: 20px 32px; color: var(--muted); font-size: 0.88rem; bord
 .lines-head span { background: var(--honey); color: #3A281E; border-radius: 999px; min-width: 28px; padding: 0 10px; text-align: center; font-size: 1rem; }
 .line { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
 .line .lpic { width: 96px; height: 96px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
-.line .lpic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.line .lpic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .line .lpic svg { width: 56%; height: auto; }
 .line .info2 { min-width: 0; display: grid; gap: 4px; }
 .line .name { font-weight: 800; font-size: 1.15rem; line-height: 1.4; overflow-wrap: anywhere; }
@@ -173,8 +173,8 @@ footer a { color: var(--accent); font-weight: 700; }
 .card .pic { position: relative; }
 .badge { position: absolute; top: 10px; inset-inline-start: 10px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 0 12px; font-size: 0.8rem; font-weight: 700; }
 .card.sold .pic svg, .card.sold .pic img { opacity: 0.45; }
-.card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb { width: 96px; height: 72px; object-fit: contain; background: var(--bg); border-radius: 8px; border: 1px solid var(--line); }
 .add:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .adm { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 14px; }
 .adm button { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 2px 8px; font-size: 0.85rem; }
