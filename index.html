@@ -562,7 +562,7 @@ function openLogin() {
 async function doLogin() {
   var err = $("lerr"); err.hidden = true;
   var res = await sb.auth.signInWithPassword({ email: $("lemail").value.trim(), password: $("lpass").value });
-  if (res.error) { err.textContent = "ئیمەیل یان وشەی نهێنی هەڵەیە."; err.hidden = false; return; }
+  if (res.error) { err.textContent = "ئیمەیل یان وشەی نهێنی هەڵەیە. (" + (res.error.message || "") + ")"; err.hidden = false; return; }
   isAdmin = true; closeModal(); renderAdminUi(); toast("بەخێربێیت");
 }
 
@@ -617,6 +617,8 @@ async function saveProduct(id) {
   var err = $("perr"); err.hidden = true;
   var row = { name: $("pname").value.trim(), unit: $("punit").value.trim(), price: Number($("pprice").value), cat: $("pcat").value.trim(), color: safeColor($("pcolor").value), descr: $("pdesc").value.trim(), sold_out: $("psold").checked };
   if (!row.name || !isFinite(row.price) || row.price < 0 || !row.cat) { err.textContent = "ناو، نرخ و جۆر پێویستن."; err.hidden = false; return; }
+  var sess = await sb.auth.getSession();
+  if (!sess.data || !sess.data.session) { isAdmin = false; closeModal(); renderAdminUi(); toast("دووبارە بچۆ ژوورەوە"); return; }
   var old = id ? find(id) : null, oldImg = old ? old.image : "";
   var file = $("pimg").files[0], noImg = $("pnoimg") && $("pnoimg").checked;
   var btn = $("psave"); btn.disabled = true; btn.textContent = "...";
@@ -625,7 +627,7 @@ async function saveProduct(id) {
     if (file) { newUrl = await uploadImage(file); row.image_url = newUrl; }
     else if (noImg) { row.image_url = ""; }
   } catch (e) {
-    err.textContent = "وێنەکە بار نەکرا. دڵنیابە بەشی وێنە لە Supabase ڕێکخراوە."; err.hidden = false;
+    err.textContent = "وێنەکە بار نەکرا. (" + ((e && e.message) || "") + ")"; err.hidden = false;
     btn.disabled = false; btn.textContent = "پاشەکەوتکردن"; return;
   }
   var res;
@@ -636,7 +638,7 @@ async function saveProduct(id) {
     res = await sb.from("products").insert(row);
   }
   if (res.error) {
-    err.textContent = "پاشەکەوت نەکرا. دووبارە بچۆ ژوورەوە و هەوڵ بدەرەوە."; err.hidden = false;
+    err.textContent = "پاشەکەوت نەکرا. (" + (res.error.message || res.error.code || "") + ")"; err.hidden = false;
     btn.disabled = false; btn.textContent = "پاشەکەوتکردن";
     if (newUrl) dropImage(newUrl);
     return;
