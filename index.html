@@ -397,7 +397,7 @@ function renderGrid() {
       '<div class="pic" style="background:' + c + '33">' + (p.soldOut ? '<span class="badge">تەواو بووە</span>' : "") + (/^https:\/\//.test(p.image || "") ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : jar(c)) + "</div>" +
       '<div class="body"><h3>' + esc(p.name) + "</h3>" +
       '<p class="desc">' + esc(p.desc) + "</p>" +
-      '<div class="meta"><span class="price">' + money(p.price) + " <small>" + esc(p.unit) + "</small></span>" + addBtn + "</div>" +
+      '<div class="meta"><span class="price">' + (p.price > 0 ? money(p.price) : "") + "</span>" + addBtn + "</div>" +
       "</div>" + adm + "</article>";
   }).join("");
 }
@@ -433,9 +433,9 @@ function orderText() {
   var t = totals(), name = $("cname").value.trim(), note = $("cnote").value.trim(), addr = $("caddr").value.trim();
   var rows = Object.keys(cart).map(function (id) {
     var p = find(id);
-    return p ? "- " + cart[id] + " × " + p.name + " (" + p.unit + "): " + money(cart[id] * p.price) : "";
+    return p ? "- " + cart[id] + " × " + p.name + (p.price > 0 ? ": " + money(cart[id] * p.price) : "") : "";
   }).filter(Boolean);
-  var msg = "سڵاو " + SHOP_NAME + "، دەمەوێت ئەمانە داوا بکەم:\n" + rows.join("\n") + "\n\nکۆی گشتی: " + money(t.sum);
+  var msg = "سڵاو " + SHOP_NAME + "، دەمەوێت ئەمانە داوا بکەم:\n" + rows.join("\n") + (t.sum > 0 ? "\n\nکۆی گشتی: " + money(t.sum) : "");
   msg += "\nجۆر: " + (mode === "delivery" ? "گەیاندن" : "وەرگرتن لە دوکان");
   if (name) msg += "\nناو: " + name;
   if (mode === "delivery") {
@@ -456,10 +456,10 @@ function renderCart() {
   } else {
     $("lines").innerHTML = ids.map(function (id) {
       var p = find(id);
-      return '<div class="line"><div><div class="name">' + esc(p.name) + '</div><div class="sub">' + esc(p.unit) + " · " + money(p.price) + "</div>" +
+      return '<div class="line"><div><div class="name">' + esc(p.name) + '</div><div class="sub">' + (p.price > 0 ? money(p.price) : "") + "</div>" +
         '<div class="qty"><button type="button" data-inc="' + esc(id) + '" aria-label="زیاتر">+</button><output>' + cart[id] +
         '</output><button type="button" data-dec="' + esc(id) + '" aria-label="کەمتر">−</button></div></div>' +
-        '<div class="sum">' + money(cart[id] * p.price) + "</div></div>";
+        '<div class="sum">' + (p.price > 0 ? money(cart[id] * p.price) : "") + "</div></div>";
     }).join("");
   }
   $("deliveryBox").hidden = mode !== "delivery";
@@ -567,20 +567,17 @@ async function doLogin() {
 }
 
 function openProductForm(id) {
-  var p = id ? find(id) : { name: "", unit: "", price: "", cat: activeCat === CAT_ALL ? "" : activeCat, color: "#A5733E", desc: "", soldOut: false };
+  var p = id ? find(id) : { name: "", price: 0, cat: activeCat === CAT_ALL ? "" : activeCat, image: "", soldOut: false };
   if (!p) return;
   var cats = [];
   products.forEach(function (x) { if (x.cat && cats.indexOf(x.cat) < 0) cats.push(x.cat); });
   openModal('<h2>' + (id ? "دەستکاریکردنی بەرهەم" : "بەرهەمی نوێ") + '</h2><form id="pform" class="mform" data-id="' + esc(id || "") + '">' +
-    '<label for="pname">ناوی بەرهەم<input id="pname" type="text" required value="' + esc(p.name) + '"></label>' +
-    '<label for="punit">بڕ یان قەبارە (نموونە: 1 کگم)<input id="punit" type="text" value="' + esc(p.unit) + '"></label>' +
-    '<label for="pprice">نرخ (' + CURRENCY + ')<input id="pprice" type="number" min="0" step="any" inputmode="decimal" required value="' + esc(p.price) + '"></label>' +
-    '<label for="pcat">جۆر<input id="pcat" type="text" list="pcats" required value="' + esc(p.cat) + '"></label>' +
-    '<datalist id="pcats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
-    '<label for="pcolor">ڕەنگ<input id="pcolor" type="color" value="' + esc(safeColor(p.color)) + '"></label>' +
-    '<label for="pdesc">وەسف<textarea id="pdesc">' + esc(p.desc) + "</textarea></label>" +
-    '<label for="pimg">وێنە (دەتوانیت وێنە بگریت یان لە گەلەری هەڵیبژێریت)<input id="pimg" type="file" accept="image/*"></label>' +
+    '<label for="pimg">وێنە (پێویستە)<input id="pimg" type="file" accept="image/*"' + (p.image ? "" : " required") + '></label>' +
     (p.image ? '<img class="thumb" src="' + esc(p.image) + '" alt=""><label class="chk" for="pnoimg"><input id="pnoimg" type="checkbox"> وێنەکە لابە</label>' : "") +
+    '<label for="pname">ناوی بەرهەم (پێویستە)<input id="pname" type="text" required value="' + esc(p.name) + '"></label>' +
+    '<label for="pprice">نرخ (' + CURRENCY + ') ئارەزوومەندانە<input id="pprice" type="number" min="0" step="any" inputmode="decimal" value="' + (p.price > 0 ? esc(p.price) : "") + '"></label>' +
+    '<label for="pcat">جۆر ئارەزوومەندانە<input id="pcat" type="text" list="pcats" value="' + esc(p.cat) + '"></label>' +
+    '<datalist id="pcats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
     '<label class="chk" for="psold"><input id="psold" type="checkbox"' + (p.soldOut ? " checked" : "") + "> تەواو بووە</label>" +
     '<p class="err" id="perr" hidden></p>' +
     '<button class="order" id="psave" type="submit">پاشەکەوتکردن</button>' +
@@ -615,17 +612,19 @@ function dropImage(url) {
 }
 async function saveProduct(id) {
   var err = $("perr"); err.hidden = true;
-  var row = { name: $("pname").value.trim(), unit: $("punit").value.trim(), price: Number($("pprice").value), cat: $("pcat").value.trim(), color: safeColor($("pcolor").value), descr: $("pdesc").value.trim(), sold_out: $("psold").checked };
-  if (!row.name || !isFinite(row.price) || row.price < 0 || !row.cat) { err.textContent = "ناو، نرخ و جۆر پێویستن."; err.hidden = false; return; }
+  var priceRaw = $("pprice").value.trim(), priceNum = priceRaw === "" ? 0 : Number(priceRaw);
+  var row = { name: $("pname").value.trim(), price: priceNum, cat: $("pcat").value.trim(), sold_out: $("psold").checked };
+  if (!row.name) { err.textContent = "ناوی بەرهەم پێویستە."; err.hidden = false; return; }
+  if (!isFinite(priceNum) || priceNum < 0) { err.textContent = "نرخ هەڵەیە."; err.hidden = false; return; }
   var sess = await sb.auth.getSession();
   if (!sess.data || !sess.data.session) { isAdmin = false; closeModal(); renderAdminUi(); toast("دووبارە بچۆ ژوورەوە"); return; }
   var old = id ? find(id) : null, oldImg = old ? old.image : "";
   var file = $("pimg").files[0], noImg = $("pnoimg") && $("pnoimg").checked;
+  if (!file && (!oldImg || noImg)) { err.textContent = "وێنە پێویستە."; err.hidden = false; return; }
   var btn = $("psave"); btn.disabled = true; btn.textContent = "...";
   var newUrl = "";
   try {
     if (file) { newUrl = await uploadImage(file); row.image_url = newUrl; }
-    else if (noImg) { row.image_url = ""; }
   } catch (e) {
     err.textContent = "وێنەکە بار نەکرا. (" + ((e && e.message) || "") + ")"; err.hidden = false;
     btn.disabled = false; btn.textContent = "پاشەکەوتکردن"; return;
@@ -643,7 +642,7 @@ async function saveProduct(id) {
     if (newUrl) dropImage(newUrl);
     return;
   }
-  if ((file || noImg) && oldImg) dropImage(oldImg);
+  if (file && oldImg) dropImage(oldImg);
   closeModal(); toast("پاشەکەوت کرا"); await refresh();
 }
 async function toggleSold(id) {
