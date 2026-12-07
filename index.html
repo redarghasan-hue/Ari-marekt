@@ -108,25 +108,31 @@ footer { padding-block: 20px 32px; color: var(--muted); font-size: 0.88rem; bord
 /* Warenkorb */
 .scrim { position: fixed; inset: 0; background: rgba(32, 20, 12, 0.55); z-index: 40; }
 .drawer {
-  position: fixed; z-index: 50; top: 0; bottom: 0; inset-inline-start: 0; width: min(440px, 100%);
+  position: fixed; z-index: 50; top: 0; bottom: 0; inset-inline-start: 0; width: min(560px, 100%);
   background: var(--surface); border-inline-end: 1px solid var(--line);
   display: flex; flex-direction: column;
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
 }
 .drawer header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-.drawer h2 { font-size: 1.35rem; }
+.drawer h2 { font-size: 1.6rem; }
 .close { background: none; border: 0; font-size: 1.6rem; line-height: 1; padding: 4px 8px; }
 .dscroll { flex: 1; overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.lines { padding: 8px 20px; }
-.empty { color: var(--muted); padding: 32px 0; text-align: center; }
-.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.line .name { font-weight: 700; min-width: 0; }
-.line .sub { color: var(--muted); font-size: 0.88rem; }
-.line .sum { font-variant-numeric: tabular-nums; font-weight: 700; text-align: end; }
-.qty { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
-.qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-weight: 700; line-height: 1; }
-.qty output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.lines { padding: 12px 20px 8px; display: grid; gap: 12px; }
+.lines-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 20px 0; font-weight: 800; font-size: 1.15rem; }
+.lines-head span { background: var(--honey); color: #3A281E; border-radius: 999px; min-width: 28px; padding: 0 10px; text-align: center; font-size: 1rem; }
+.line { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.line .lpic { width: 96px; height: 96px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+.line .lpic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.line .lpic svg { width: 56%; height: auto; }
+.line .info2 { min-width: 0; display: grid; gap: 4px; }
+.line .name { font-weight: 800; font-size: 1.15rem; line-height: 1.4; overflow-wrap: anywhere; }
+.line .sub { color: var(--muted); font-size: 0.95rem; }
+.line .row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.line .sum { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.1rem; }
+.qty { display: inline-flex; align-items: center; gap: 6px; }
+.qty button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 800; font-size: 1.3rem; line-height: 1; }
+.qty output { min-width: 32px; text-align: center; font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .checkout { padding: 16px 20px 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .checkout label { font-size: 0.85rem; color: var(--muted); display: grid; gap: 4px; }
@@ -243,7 +249,7 @@ footer a { color: var(--accent); font-weight: 700; }
   <section class="wrap info">
     <div><h2>چۆن داواکاری دەکەیت</h2><p>بەرهەمەکان بخە ناو سەبەتەکەوە، ناوەکەت بنووسە و دوگمەی «بە واتسئاپ داواکاری بنێرە» دابگرە. نرخ و کاتی وەرگرتن بۆت پشتڕاست دەکەینەوە.</p></div>
     <div><h2>تازەیی</h2><p>شیرەمەنی و هێلکە هەر ڕۆژ تازە دەهێنرێن. بەرواری بەسەرچوون لەسەر هەموو کاڵاکان دیارە.</p></div>
-    <div><h2>گەیاندن</h2><p>لە ناوچەی 2.5 کم دەوروبەری دوکانەکەمان دەگەیەنین. دەتوانیت لە دوکانیش وەریبگریت.</p></div>
+    <div><h2>گەیاندن</h2><p>لە ناوچەی 1.5 کم دەوروبەری دوکانەکەمان دەگەیەنین. دەتوانیت لە دوکانیش وەریبگریت.</p></div>
     <div><h2>پارەدان</h2><p>پارە بە کاش لە کاتی وەرگرتن یان گەیاندندا دەدرێت.</p></div>
   </section>
   <section class="wrap store" id="store" aria-labelledby="storeTitle">
@@ -265,6 +271,7 @@ footer a { color: var(--accent); font-weight: 700; }
     <button class="close" id="closeCart" type="button" aria-label="داخستن">×</button>
   </header>
   <div class="dscroll">
+  <div class="lines-head" id="linesHead"><strong>بەرهەمە هەڵبژێردراوەکانت</strong><span id="linesCount">0</span></div>
   <div class="lines" id="lines"></div>
   <div class="checkout" id="checkout">
     <div class="seg" role="group" aria-label="جۆری وەرگرتن">
@@ -280,7 +287,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </label>
       <button class="locate" id="locate" type="button">شوێنی ئێستام دیاری بکە (پێویستە)</button>
       <div class="map small" id="map"></div>
-      <p class="hint">بۆ گەیاندن پێویستە شوێنی ئێستات دیاری بکەیت، با لە ماڵەوە بیت. بازنەکە ناوچەی گەیاندنە (2.5 کم).</p>
+      <p class="hint">بۆ گەیاندن پێویستە شوێنی ئێستات دیاری بکەیت، با لە ماڵەوە بیت. بازنەکە ناوچەی گەیاندنە (1.5 کم).</p>
       <p class="dmsg" id="dmsg" hidden></p>
       <a class="maplink" id="maplink" href="#" target="_blank" rel="noopener" hidden>شوێنەکە لە Google Maps ببینە</a>
     </div>
@@ -305,7 +312,7 @@ var WHATSAPP_NUMBER = "9647502539009"; // Nummer mit Landesvorwahl, ohne + und o
 var SHOP_NAME = "Ari Market";
 var CURRENCY = "دینار";
 var STORE = { lat: 36.153167, lng: 43.951472, address: "" }; // Standort des Ladens
-var RADIUS_KM = 2.5; // Liefer-Radius in Kilometern
+var RADIUS_KM = 1.5; // Liefer-Radius in Kilometern
 
 /* Datenbank (Supabase): Werte aus Project Settings -> API eintragen, siehe SETUP.md.
    Solange sie leer sind, zeigt die Seite die Beispielprodukte und es gibt keinen Admin-Bereich. */
@@ -449,17 +456,21 @@ function orderText() {
 function renderCart() {
   var t = totals();
   $("count").textContent = t.n;
+  $("linesCount").textContent = t.n;
   $("total").textContent = money(t.sum);
   var ids = Object.keys(cart).filter(function (id) { return find(id); });
   if (!ids.length) {
     $("lines").innerHTML = '<p class="empty">سەبەتەکەت هێشتا بەتاڵە.</p>';
   } else {
     $("lines").innerHTML = ids.map(function (id) {
-      var p = find(id);
-      return '<div class="line"><div><div class="name">' + esc(p.name) + '</div><div class="sub">' + (p.price > 0 ? money(p.price) : "") + "</div>" +
-        '<div class="qty"><button type="button" data-inc="' + esc(id) + '" aria-label="زیاتر">+</button><output>' + cart[id] +
-        '</output><button type="button" data-dec="' + esc(id) + '" aria-label="کەمتر">−</button></div></div>' +
-        '<div class="sum">' + (p.price > 0 ? money(cart[id] * p.price) : "") + "</div></div>";
+      var p = find(id), c = safeColor(p.color);
+      var pic = /^https:\/\//.test(p.image || "") ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : jar(c);
+      return '<div class="line"><div class="lpic" style="background:' + c + '33">' + pic + "</div>" +
+        '<div class="info2"><div class="name">' + esc(p.name) + "</div>" +
+        (p.price > 0 ? '<div class="sub">' + money(p.price) + "</div>" : "") +
+        '<div class="row2"><div class="qty"><button type="button" data-inc="' + esc(id) + '" aria-label="زیاتر">+</button><output>' + cart[id] +
+        '</output><button type="button" data-dec="' + esc(id) + '" aria-label="کەمتر">−</button></div>' +
+        (p.price > 0 ? '<div class="sum">' + money(cart[id] * p.price) + "</div>" : "") + "</div></div></div>";
     }).join("");
   }
   $("deliveryBox").hidden = mode !== "delivery";
