@@ -80,7 +80,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .hero .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
 .hero .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; }
 .hero-art { min-width: 0; }
-.hero-art svg { width: 100%; height: auto; display: block; }
+.hero-art svg { width: 100%; max-width: 340px; height: auto; display: block; margin-inline: auto; }
 
 .filters { display: flex; gap: 8px; overflow-x: auto; padding-block: 8px 20px; scrollbar-width: none; }
 .filters::-webkit-scrollbar { display: none; }
@@ -211,8 +211,8 @@ footer a { color: var(--accent); font-weight: 700; }
 <main>
   <section class="wrap hero">
     <div>
-      <h1>هەموو پێداویستییەکانی ماڵەوە، <em>تازە و بە نرخی باش.</em></h1>
-      <p>برنج، ڕۆن، شیر، هێلکە، چیپس و بسکویت و زیاتر. ئەوەی پێویستتە هەڵیبژێرە و داواکارییەکەت بە واتسئاپ بۆمان بنێرە.</p>
+      <h1>بەخێربێیت بۆ <em>Ari Market</em></h1>
+      <p>دوکانی گەڕەکەکەت. هەموو پێداویستییەکانی ماڵەوە لێرە بدۆزەرەوە و داواکارییەکەت بە واتسئاپ بنێرە.</p>
       <ul class="facts">
         <li>کاڵای تازە</li>
         <li>نرخی گونجاو</li>
@@ -220,17 +220,15 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="160" cy="232" rx="140" ry="16" fill="var(--line)"/>
-        <rect x="30" y="96" width="82" height="128" rx="14" fill="var(--accent)"/>
-        <rect x="38" y="76" width="66" height="26" rx="6" fill="var(--ink)"/>
-        <rect x="42" y="132" width="58" height="48" rx="6" fill="var(--surface)"/>
-        <rect x="124" y="60" width="92" height="164" rx="16" fill="var(--honey)"/>
-        <rect x="132" y="38" width="76" height="30" rx="7" fill="var(--ink)"/>
-        <rect x="138" y="112" width="64" height="58" rx="6" fill="var(--surface)"/>
-        <rect x="228" y="120" width="68" height="104" rx="12" fill="var(--olive)"/>
-        <rect x="234" y="102" width="56" height="24" rx="6" fill="var(--ink)"/>
-        <rect x="240" y="150" width="44" height="36" rx="5" fill="var(--surface)"/>
+      <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="124" rx="76" ry="5" fill="var(--line)"/>
+        <path d="M62 66 C62 22 138 22 138 66" fill="none" stroke="#7A4A2B" stroke-width="5" stroke-linecap="round"/>
+        <rect x="68" y="18" width="24" height="52" rx="6" fill="#E5A93C"/>
+        <rect x="74" y="8" width="12" height="12" rx="2" fill="#7A4A2B"/>
+        <rect x="104" y="30" width="34" height="40" rx="4" fill="#66794A"/>
+        <ellipse cx="62" cy="64" rx="28" ry="14" fill="#D9A05B"/>
+        <path d="M28 66 H172 L156 120 H44 Z" fill="#B8481A"/>
+        <path d="M40 86 H160 M46 104 H154" stroke="#8E3510" stroke-width="3"/>
       </svg>
     </div>
   </section>
