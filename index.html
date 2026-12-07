@@ -306,7 +306,7 @@ footer a { color: var(--accent); font-weight: 700; }
 var WHATSAPP_NUMBER = "9647502539009"; // Nummer mit Landesvorwahl, ohne + und ohne Leerzeichen
 var SHOP_NAME = "Ari Market";
 var CURRENCY = "دینار";
-var STORE = { lat: 36.1911, lng: 44.0092, address: "هەولێر، کوردستان (ناونیشانی دوکانەکەت لێرە بنووسە)" }; // Standort des Ladens
+var STORE = { lat: 36.153167, lng: 43.951472, address: "" }; // Standort des Ladens
 var RADIUS_KM = 2.5; // Liefer-Radius in Kilometern
 
 /* Datenbank (Supabase): Werte aus Project Settings -> API eintragen, siehe SETUP.md.
@@ -521,7 +521,7 @@ function initDeliveryMap() {
   setTimeout(function () { dmap.invalidateSize(); if (!pin) dmap.fitBounds(dmap.__circle.getBounds()); }, 80);
 }
 function initStore() {
-  $("storeAddr").textContent = STORE.address + " · گەیاندن تا " + RADIUS_KM + " کم";
+  $("storeAddr").textContent = (STORE.address ? STORE.address + " · " : "") + "گەیاندن تا " + RADIUS_KM + " کم";
   $("storeLink").href = "https://www.google.com/maps/search/?api=1&query=" + STORE.lat + "," + STORE.lng;
   $("footerWa").href = "https://wa.me/" + WHATSAPP_NUMBER;
   if (typeof L === "undefined") { $("storeMap").hidden = true; return; }
