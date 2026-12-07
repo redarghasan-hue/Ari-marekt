@@ -87,17 +87,22 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .chip { flex: none; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; padding-bottom: 56px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding-bottom: 56px; }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.card .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; overflow: hidden; min-height: 0; }
+.card .pic { aspect-ratio: 1 / 1; display: grid; place-items: center; position: relative; overflow: hidden; min-height: 0; }
 .card .pic svg { width: 46%; height: auto; }
-.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.card h3 { font-size: 1.15rem; font-weight: 700; }
+.card .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card h3 { font-size: 0.98rem; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
 .card .desc { color: var(--muted); font-size: 0.92rem; margin: 0; flex: 1; }
-.card .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-.price { font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.card .meta { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.price { font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; min-height: 1.5em; }
 .price small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
-.add { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 6px 14px; font-weight: 700; }
+.add { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 0 14px; height: 42px; width: 100%; font-weight: 800; font-size: 1rem; }
+.act { display: block; }
+.act .qty { display: flex; width: 100%; justify-content: space-between; }
+.act .qty button { width: 46px; height: 42px; border-radius: 12px; }
+.act .qty output { flex: 1; font-size: 1.2rem; }
 .add:active { transform: translateY(1px); }
 
 .info { border-top: 1px solid var(--line); padding-block: 36px 56px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -171,13 +176,13 @@ img { max-width: 100%; }
 footer a { color: var(--accent); font-weight: 700; }
 
 .card .pic { position: relative; }
-.badge { position: absolute; top: 10px; inset-inline-start: 10px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 0 12px; font-size: 0.8rem; font-weight: 700; }
+.badge { position: absolute; z-index: 1; top: 8px; inset-inline-start: 8px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 0 12px; font-size: 0.8rem; font-weight: 700; }
 .card.sold .pic svg, .card.sold .pic img { opacity: 0.45; }
 .card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .thumb { width: 96px; height: 72px; object-fit: contain; background: var(--bg); border-radius: 8px; border: 1px solid var(--line); }
 .add:disabled { background: var(--line); color: var(--muted); cursor: default; }
-.adm { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 14px; }
-.adm button { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 2px 8px; font-size: 0.85rem; }
+.adm { display: flex; gap: 4px; flex-wrap: wrap; padding: 0 10px 10px; }
+.adm button { flex: 1 1 40%; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 6px; font-size: 0.8rem; }
 .adm .danger { color: var(--accent); border-color: var(--accent); }
 .adminbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--honey); border-radius: 12px; padding: 8px 14px; margin-bottom: 16px; }
 .adminbar button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 4px 14px; font-weight: 700; }
@@ -201,6 +206,12 @@ footer a { color: var(--accent); font-weight: 700; }
 .dmsg.ok { background: rgba(102, 121, 74, 0.2); }
 .dmsg.bad { background: rgba(184, 72, 26, 0.15); color: var(--accent); }
 .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: inherit; }
+.cartbar { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: linear-gradient(transparent, var(--bg) 40%); pointer-events: none; }
+.cartbar button { pointer-events: auto; display: flex; width: 100%; max-width: 560px; margin-inline: auto; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 16px; padding: 0 18px; height: 56px; font-weight: 800; font-size: 1.1rem; }
+.cartbar .n { background: var(--accent-ink); color: var(--accent); border-radius: 999px; min-width: 28px; padding: 0 8px; text-align: center; font-size: 1rem; }
+.cartbar .t { font-variant-numeric: tabular-nums; }
+body.has-bar { padding-bottom: 84px; }
+.toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
 </style>
 
 </head>
@@ -264,6 +275,7 @@ footer a { color: var(--accent); font-weight: 700; }
   <div class="wrap">© 2026 Ari Market · <a id="footerWa" href="#" target="_blank" rel="noopener">پەیوەندیمان پێوە بکە بە واتسئاپ</a> · <button class="linkbtn" id="adminBtn" type="button" hidden>بەڕێوەبەر</button></div>
 </footer>
 
+<div class="cartbar" id="cartbar" hidden><button type="button" id="barBtn"><span>بینینی سەبەتە <span class="n" id="barN">0</span></span><span class="t" id="barT"></span></button></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
   <header>
@@ -384,6 +396,19 @@ function renderFilters() {
   }).join("");
 }
 
+function actHtml(p) {
+  if (p.soldOut) return '<button type="button" class="add" disabled>تەواو بووە</button>';
+  var n = cart[p.id] || 0;
+  if (n > 0) return '<div class="qty"><button type="button" data-dec="' + esc(p.id) + '" aria-label="کەمتر">−</button><output>' + n + '</output><button type="button" data-inc="' + esc(p.id) + '" aria-label="زیاتر">+</button></div>';
+  return '<button type="button" class="add" data-add="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' بخە ناو سەبەتەوە">+ زیادی بکە</button>';
+}
+function updateActs() {
+  document.querySelectorAll("[data-act]").forEach(function (el) {
+    var p = find(el.getAttribute("data-act"));
+    if (p) el.innerHTML = actHtml(p);
+  });
+}
+
 function renderGrid() {
   var list = products.filter(function (p) { return activeCat === CAT_ALL || p.cat === activeCat; });
   if (!list.length) {
@@ -392,9 +417,6 @@ function renderGrid() {
   }
   $("grid").innerHTML = list.map(function (p) {
     var c = safeColor(p.color);
-    var addBtn = p.soldOut
-      ? '<button type="button" class="add" disabled>تەواو بووە</button>'
-      : '<button type="button" class="add" data-add="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' بخە ناو سەبەتەوە">زیادی بکە</button>';
     var adm = isAdmin
       ? '<div class="adm"><button type="button" data-edit="' + esc(p.id) + '">دەستکاری</button>' +
         '<button type="button" data-sold="' + esc(p.id) + '">' + (p.soldOut ? "بەردەستە" : "تەواو بوو") + "</button>" +
@@ -403,8 +425,7 @@ function renderGrid() {
     return '<article class="card' + (p.soldOut ? " sold" : "") + '">' +
       '<div class="pic" style="background:' + c + '33">' + (p.soldOut ? '<span class="badge">تەواو بووە</span>' : "") + (/^https:\/\//.test(p.image || "") ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : jar(c)) + "</div>" +
       '<div class="body"><h3>' + esc(p.name) + "</h3>" +
-      '<p class="desc">' + esc(p.desc) + "</p>" +
-      '<div class="meta"><span class="price">' + (p.price > 0 ? money(p.price) : "") + "</span>" + addBtn + "</div>" +
+      '<div class="meta"><span class="price">' + (p.price > 0 ? money(p.price) : "") + '</span><div class="act" data-act="' + esc(p.id) + '">' + actHtml(p) + "</div></div>" +
       "</div>" + adm + "</article>";
   }).join("");
 }
@@ -456,6 +477,12 @@ function orderText() {
 function renderCart() {
   var t = totals();
   $("count").textContent = t.n;
+  updateActs();
+  var bar = $("cartbar");
+  bar.hidden = t.n === 0 || !$("drawer").hidden;
+  document.body.classList.toggle("has-bar", !bar.hidden);
+  $("barN").textContent = t.n;
+  $("barT").textContent = t.sum > 0 ? money(t.sum) : "";
   $("linesCount").textContent = t.n;
   $("total").textContent = money(t.sum);
   var ids = Object.keys(cart).filter(function (id) { return find(id); });
@@ -677,8 +704,8 @@ function setMode(m) {
   renderCart();
   if (m === "delivery") initDeliveryMap();
 }
-function openCart() { $("scrim").hidden = false; $("drawer").hidden = false; $("closeCart").focus(); if (mode === "delivery") initDeliveryMap(); }
-function closeCart() { $("scrim").hidden = true; $("drawer").hidden = true; $("openCart").focus(); }
+function openCart() { $("scrim").hidden = false; $("drawer").hidden = false; $("cartbar").hidden = true; document.body.classList.remove("has-bar"); $("closeCart").focus(); if (mode === "delivery") initDeliveryMap(); }
+function closeCart() { $("scrim").hidden = true; $("drawer").hidden = true; renderCart(); $("openCart").focus(); }
 
 document.addEventListener("click", function (e) {
   if (e.target.id === "modal") { closeModal(); return; }
@@ -686,7 +713,7 @@ document.addEventListener("click", function (e) {
   if (!b) return;
   var d = b.dataset;
   if (d.cat) { activeCat = d.cat; renderFilters(); renderGrid(); }
-  else if (d.add) { cart[d.add] = (cart[d.add] || 0) + 1; renderCart(); toast(find(d.add).name + " خرایە ناو سەبەتەوە"); }
+  else if (d.add) { cart[d.add] = (cart[d.add] || 0) + 1; renderCart(); }
   else if (d.inc) { cart[d.inc] += 1; renderCart(); }
   else if (d.dec) { cart[d.dec] -= 1; if (cart[d.dec] <= 0) delete cart[d.dec]; renderCart(); }
   else if (d.mode) { setMode(d.mode); }
@@ -708,6 +735,7 @@ document.addEventListener("keydown", function (e) {
   if (!$("modal").hidden) closeModal(); else if (!$("drawer").hidden) closeCart();
 });
 $("openCart").addEventListener("click", openCart);
+$("barBtn").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 $("scrim").addEventListener("click", closeCart);
 $("cname").addEventListener("input", renderCart);
