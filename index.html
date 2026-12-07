@@ -278,9 +278,9 @@ footer a { color: var(--accent); font-weight: 700; }
       <label for="caddr">وردەکاری ناونیشان
         <input id="caddr" type="text" autocomplete="street-address" placeholder="گەڕەک، شەقام، ژمارەی ماڵ">
       </label>
-      <button class="locate" id="locate" type="button">شوێنی ئێستام بەکاربهێنە</button>
+      <button class="locate" id="locate" type="button">شوێنی ئێستام دیاری بکە (پێویستە)</button>
       <div class="map small" id="map"></div>
-      <p class="hint">لەسەر نەخشە پەنجە دابنێ بۆ دیاریکردنی شوێنی گەیاندن. بازنەکە ناوچەی گەیاندنە (2.5 کم).</p>
+      <p class="hint">بۆ گەیاندن پێویستە شوێنی ئێستات دیاری بکەیت، با لە ماڵەوە بیت. بازنەکە ناوچەی گەیاندنە (2.5 کم).</p>
       <p class="dmsg" id="dmsg" hidden></p>
       <a class="maplink" id="maplink" href="#" target="_blank" rel="noopener" hidden>شوێنەکە لە Google Maps ببینە</a>
     </div>
@@ -421,7 +421,7 @@ function totals() {
 
 function deliveryState() {
   if (mode === "pickup") return { ok: true, msg: "" };
-  if (!pin) return { ok: false, msg: "شوێنی گەیاندن لەسەر نەخشە دیاری بکە." };
+  if (!pin) return { ok: false, msg: "بۆ گەیاندن پێویستە دوگمەی «شوێنی ئێستام دیاری بکە» دابگریت، بۆ ئەوەی شوێنی ماڵەکەت بزانین." };
   var d = km(STORE, pin);
   if (d > RADIUS_KM) return { ok: false, msg: "ئەم شوێنە " + d.toFixed(1) + " کم دوورە. تەنها تا " + RADIUS_KM + " کم دەگەیەنین. دەتوانیت لە دوکان وەریبگریت." };
   return { ok: true, msg: "دووری " + d.toFixed(1) + " کم، لە ناوچەی گەیاندندایە." };
@@ -440,7 +440,7 @@ function orderText() {
   if (name) msg += "\nناو: " + name;
   if (mode === "delivery") {
     if (addr) msg += "\nناونیشان: " + addr;
-    if (pin) msg += "\nشوێن لەسەر نەخشە: " + pinUrl() + "\nدووری: " + km(STORE, pin).toFixed(1) + " کم";
+    if (pin) msg += "\nشوێن لەسەر نەخشە: " + pinUrl() + "\nدووری: " + km(STORE, pin).toFixed(1) + " کم" + (pin.acc ? "\nوردی شوێن: نزیکەی " + Math.round(pin.acc) + " مەتر" : "");
   }
   if (note) msg += "\nتێبینی: " + note;
   return msg;
@@ -492,17 +492,17 @@ function toast(msg) {
 function tiles(map) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
 }
+function radiusBounds() { return L.latLng(STORE.lat, STORE.lng).toBounds(RADIUS_KM * 2000); }
 function storeLayers(map) {
-  var circle = L.circle([STORE.lat, STORE.lng], { radius: RADIUS_KM * 1000, color: "#B8481A", weight: 2, fillColor: "#B8481A", fillOpacity: 0.08 }).addTo(map);
+  map.setView([STORE.lat, STORE.lng], 14);
+  L.circle([STORE.lat, STORE.lng], { radius: RADIUS_KM * 1000, color: "#B8481A", weight: 2, fillColor: "#B8481A", fillOpacity: 0.08 }).addTo(map);
   L.circleMarker([STORE.lat, STORE.lng], { radius: 8, color: "#fff", weight: 2, fillColor: "#B8481A", fillOpacity: 1 }).addTo(map).bindTooltip(SHOP_NAME);
-  return circle;
+  map.fitBounds(radiusBounds());
 }
-function setPin(lat, lng, zoom) {
-  pin = { lat: lat, lng: lng };
-  if (!dmarker) {
-    dmarker = L.marker([lat, lng], { draggable: true }).addTo(dmap);
-    dmarker.on("dragend", function () { var p = dmarker.getLatLng(); setPin(p.lat, p.lng); });
-  } else { dmarker.setLatLng([lat, lng]); }
+function setPin(lat, lng, zoom, acc) {
+  pin = { lat: lat, lng: lng, acc: acc || 0 };
+  if (!dmarker) { dmarker = L.marker([lat, lng]).addTo(dmap); }
+  else { dmarker.setLatLng([lat, lng]); }
   if (zoom) dmap.setView([lat, lng], zoom);
   renderCart();
 }
@@ -511,12 +511,10 @@ function initDeliveryMap() {
   if (!dmap) {
     dmap = L.map("map", { dragging: !L.Browser.mobile, tap: false });
     tiles(dmap);
-    var circle = storeLayers(dmap);
-    dmap.fitBounds(circle.getBounds());
-    dmap.on("click", function (e) { setPin(e.latlng.lat, e.latlng.lng); });
-    dmap.__circle = circle;
+    storeLayers(dmap);
+    dmap.on("click", function () { if (!pin) toast("دوگمەی «شوێنی ئێستام دیاری بکە» دابگرە"); });
   }
-  setTimeout(function () { dmap.invalidateSize(); if (!pin) dmap.fitBounds(dmap.__circle.getBounds()); }, 80);
+  setTimeout(function () { dmap.invalidateSize(); if (!pin) dmap.fitBounds(radiusBounds()); }, 80);
 }
 function initStore() {
   $("storeAddr").textContent = (STORE.address ? STORE.address + " · " : "") + "گەیاندن تا " + RADIUS_KM + " کم";
@@ -525,8 +523,7 @@ function initStore() {
   if (typeof L === "undefined") { $("storeMap").hidden = true; return; }
   var m = L.map("storeMap", { scrollWheelZoom: false });
   tiles(m);
-  var circle = storeLayers(m);
-  m.fitBounds(circle.getBounds());
+  storeLayers(m);
 }
 
 /* ===== Daten laden ===== */
@@ -713,10 +710,12 @@ $("adminBtn").addEventListener("click", async function () {
 $("adminOut").addEventListener("click", async function () { await sb.auth.signOut(); isAdmin = false; renderAdminUi(); toast("چوویتە دەرەوە"); });
 $("locate").addEventListener("click", function () {
   initDeliveryMap();
-  if (!navigator.geolocation) { toast("ئامێرەکەت شوێن پشتگیری ناکات، لەسەر نەخشە دیاری بکە"); return; }
+  if (!navigator.geolocation) { toast("ئامێرەکەت شوێن پشتگیری ناکات. وەرگرتن لە دوکان هەڵبژێرە"); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
-    setPin(pos.coords.latitude, pos.coords.longitude, 16);
-  }, function () { toast("شوێنەکەت نەدۆزرایەوە، لەسەر نەخشە دیاری بکە"); }, { enableHighAccuracy: true, timeout: 10000 });
+    setPin(pos.coords.latitude, pos.coords.longitude, 16, pos.coords.accuracy);
+  }, function (e) {
+    toast(e && e.code === 1 ? "ڕێگە بدە بە شوێن لە وێبگەڕەکەت، یان وەرگرتن لە دوکان هەڵبژێرە" : "شوێنەکەت نەدۆزرایەوە، دووبارە هەوڵ بدە");
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 });
 $("copy").addEventListener("click", function () {
   var text = orderText();
@@ -737,7 +736,7 @@ $("copy").addEventListener("click", function () {
   }
   $("adminBtn").hidden = !sb;
   load();
-  initStore();
+  try { initStore(); } catch (e) {}
   if (!sb) { await refresh(); return; }
   try { var s = await sb.auth.getSession(); isAdmin = !!(s.data && s.data.session); } catch (e) {}
   await refresh();
