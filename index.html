@@ -212,6 +212,12 @@ footer a { color: var(--accent); font-weight: 700; }
 .cartbar .t { font-variant-numeric: tabular-nums; }
 body.has-bar { padding-bottom: 84px; }
 .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+.mform select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; width: 100%; }
+.crow { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.crow input { grid-column: 1 / -1; }
+.crow .cc { justify-self: start; color: var(--muted); font-size: 0.85rem; }
+.crow button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 12px; font-size: 0.9rem; }
+.crow .danger { color: var(--accent); border-color: var(--accent); }
 </style>
 
 </head>
@@ -252,7 +258,7 @@ body.has-bar { padding-bottom: 84px; }
 
   <section class="wrap" aria-labelledby="sortiment">
     <h2 id="sortiment" style="font-size:1.6rem; margin-bottom:12px;">بەرهەمەکان</h2>
-    <div class="adminbar" id="adminBar" hidden><strong>دۆخی بەڕێوەبەر</strong><span><button type="button" class="primary" id="newProduct">+ بەرهەمی نوێ</button> <button type="button" id="adminOut">چوونە دەرەوە</button></span></div>
+    <div class="adminbar" id="adminBar" hidden><strong>دۆخی بەڕێوەبەر</strong><span><button type="button" class="primary" id="newProduct">+ بەرهەمی نوێ</button> <button type="button" id="manageCats">جۆرەکان</button> <button type="button" id="adminOut">چوونە دەرەوە</button></span></div>
     <div class="filters" id="filters" role="group" aria-label="جۆر"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -457,6 +463,34 @@ function deliveryState() {
 
 function pinUrl() { return "https://www.google.com/maps/search/?api=1&query=" + pin.lat.toFixed(6) + "," + pin.lng.toFixed(6); }
 
+function orderLink() {
+  var parts = Object.keys(cart).filter(function (id) { return find(id); }).map(function (id) { return encodeURIComponent(id) + "~" + cart[id]; });
+  return location.origin + location.pathname + "#order=" + parts.join(",");
+}
+
+function showOrderView() {
+  var m = /^#order=(.*)$/.exec(location.hash || "");
+  if (!m) return false;
+  var items = m[1].split(",").map(function (x) {
+    var a = x.split("~"), id = decodeURIComponent(a[0] || ""), q = parseInt(a[1], 10);
+    return { id: id, q: q > 0 ? Math.min(q, 999) : 0, p: find(id) };
+  }).filter(function (x) { return x.id && x.q; });
+  var sum = 0;
+  var rows = items.map(function (x) {
+    if (!x.p) return '<div class="line"><div class="lpic"></div><div class="info2"><div class="name">بەرهەمەکە نەماوە</div><div class="sub">× ' + x.q + "</div></div></div>";
+    var c = safeColor(x.p.color);
+    var pic = /^https:\/\//.test(x.p.image || "") ? '<img src="' + esc(x.p.image) + '" alt="' + esc(x.p.name) + '">' : jar(c);
+    sum += x.q * x.p.price;
+    return '<div class="line"><div class="lpic" style="background:' + c + '33">' + pic + '</div><div class="info2"><div class="name">' + esc(x.p.name) + "</div>" +
+      '<div class="row2"><div class="sub" style="font-size:1.2rem;font-weight:800">× ' + x.q + "</div>" +
+      (x.p.price > 0 ? '<div class="sum">' + money(x.q * x.p.price) + "</div>" : "") + "</div></div></div>";
+  }).join("");
+  openModal("<h2>داواکاری کڕیار</h2><div class=\"lines\" style=\"padding:0\">" + (rows || '<p class="empty">هیچ بەرهەمێک نییە.</p>') + "</div>" +
+    (sum > 0 ? '<div class="total" style="margin-top:12px"><span>کۆی گشتی</span><span>' + money(sum) + "</span></div>" : "") +
+    '<button class="ghost" type="button" data-close style="margin-top:12px">داخستن</button>');
+  return true;
+}
+
 function orderText() {
   var t = totals(), name = $("cname").value.trim(), note = $("cnote").value.trim(), addr = $("caddr").value.trim();
   var rows = Object.keys(cart).map(function (id) {
@@ -471,6 +505,7 @@ function orderText() {
     if (pin) msg += "\nشوێن لەسەر نەخشە: " + pinUrl() + "\nدووری: " + km(STORE, pin).toFixed(1) + " کم" + (pin.acc ? "\nوردی شوێن: نزیکەی " + Math.round(pin.acc) + " مەتر" : "");
   }
   if (note) msg += "\nتێبینی: " + note;
+  msg += "\n\nبینینی داواکاری بە وێنەوە:\n" + orderLink();
   return msg;
 }
 
@@ -587,7 +622,10 @@ function renderAdminUi() {
   renderGrid();
 }
 function openModal(html) { $("modalBody").innerHTML = html; $("modal").hidden = false; var f = $("modalBody").querySelector("input"); if (f) f.focus(); }
-function closeModal() { $("modal").hidden = true; $("modalBody").innerHTML = ""; }
+function closeModal() {
+  $("modal").hidden = true; $("modalBody").innerHTML = "";
+  if (/^#order=/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+}
 
 function openLogin() {
   openModal('<h2>چوونەژوورەوەی بەڕێوەبەر</h2><form id="loginForm" class="mform">' +
@@ -614,12 +652,54 @@ function openProductForm(id) {
     (p.image ? '<img class="thumb" src="' + esc(p.image) + '" alt=""><label class="chk" for="pnoimg"><input id="pnoimg" type="checkbox"> وێنەکە لابە</label>' : "") +
     '<label for="pname">ناوی بەرهەم (پێویستە)<input id="pname" type="text" required value="' + esc(p.name) + '"></label>' +
     '<label for="pprice">نرخ (' + CURRENCY + ') ئارەزوومەندانە<input id="pprice" type="number" min="0" step="any" inputmode="decimal" value="' + (p.price > 0 ? esc(p.price) : "") + '"></label>' +
-    '<label for="pcat">جۆر ئارەزوومەندانە<input id="pcat" type="text" list="pcats" value="' + esc(p.cat) + '"></label>' +
-    '<datalist id="pcats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>" +
+    '<label for="pcatsel">جۆر<select id="pcatsel"><option value="">— بێ جۆر —</option>' +
+      cats.map(function (c) { return '<option value="' + esc(c) + '"' + (c === p.cat ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") +
+      '<option value="__new">+ جۆری نوێ</option></select></label>' +
+    '<input id="pcat" type="text" placeholder="ناوی جۆری نوێ" hidden>' +
     '<label class="chk" for="psold"><input id="psold" type="checkbox"' + (p.soldOut ? " checked" : "") + "> تەواو بووە</label>" +
     '<p class="err" id="perr" hidden></p>' +
     '<button class="order" id="psave" type="submit">پاشەکەوتکردن</button>' +
     '<button class="ghost" type="button" data-close>داخستن</button></form>');
+}
+function catList() {
+  var cats = [];
+  products.forEach(function (x) { if (x.cat && cats.indexOf(x.cat) < 0) cats.push(x.cat); });
+  return cats;
+}
+function openCatManager() {
+  var cats = catList();
+  var rows = cats.length ? cats.map(function (c, i) {
+    var n = products.filter(function (x) { return x.cat === c; }).length;
+    return '<div class="crow"><input type="text" id="cn' + i + '" value="' + esc(c) + '" aria-label="ناوی جۆر">' +
+      '<span class="cc">' + n + '</span>' +
+      '<button type="button" data-catsave="' + i + '">پاشەکەوت</button>' +
+      '<button type="button" class="danger" data-catdel="' + i + '">سڕینەوە</button></div>';
+  }).join("") : '<p class="empty">هێشتا هیچ جۆرێک نییە. لە فۆرمی بەرهەم جۆری نوێ دروست بکە.</p>';
+  openModal('<h2>جۆرەکان</h2><div class="mform">' + rows +
+    '<p class="hint">ناوی جۆر بگۆڕە و «پاشەکەوت» دابگرە. هەموو بەرهەمەکانی ئەو جۆرە دەگۆڕێن. ئەگەر جۆرێک بسڕیتەوە، بەرهەمەکانی بێ جۆر دەمێننەوە و نابنە لە نێو بەرهەمەکان.</p>' +
+    '<p class="err" id="cerr" hidden></p><button class="ghost" type="button" data-close>داخستن</button></div>');
+  window.__cats = cats;
+}
+async function renameCat(i) {
+  var old = window.__cats[i], nu = $("cn" + i).value.trim(), err = $("cerr"); err.hidden = true;
+  if (!nu) { err.textContent = "ناوی جۆر بەتاڵە."; err.hidden = false; return; }
+  if (nu === old) { toast("هیچ نەگۆڕا"); return; }
+  var res = await sb.from("products").update({ cat: nu }).eq("cat", old);
+  if (res.error) { err.textContent = "نەگۆڕدرا. (" + (res.error.message || "") + ")"; err.hidden = false; return; }
+  if (activeCat === old) activeCat = nu;
+  toast("جۆرەکە گۆڕدرا"); await refresh(); openCatManager();
+}
+async function deleteCat(i, btn) {
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = "1"; btn.textContent = "دڵنیایت؟";
+    setTimeout(function () { if (btn.isConnected) { btn.removeAttribute("data-armed"); btn.textContent = "سڕینەوە"; } }, 3000);
+    return;
+  }
+  var old = window.__cats[i], err = $("cerr"); err.hidden = true;
+  var res = await sb.from("products").update({ cat: "" }).eq("cat", old);
+  if (res.error) { err.textContent = "نەسڕایەوە. (" + (res.error.message || "") + ")"; err.hidden = false; return; }
+  if (activeCat === old) activeCat = CAT_ALL;
+  toast("جۆرەکە سڕایەوە"); await refresh(); openCatManager();
 }
 function resizeImage(file, max) {
   return new Promise(function (resolve, reject) {
@@ -651,8 +731,10 @@ function dropImage(url) {
 async function saveProduct(id) {
   var err = $("perr"); err.hidden = true;
   var priceRaw = $("pprice").value.trim(), priceNum = priceRaw === "" ? 0 : Number(priceRaw);
-  var row = { name: $("pname").value.trim(), price: priceNum, cat: $("pcat").value.trim(), sold_out: $("psold").checked };
+  var catVal = $("pcatsel").value === "__new" ? $("pcat").value.trim() : $("pcatsel").value;
+  var row = { name: $("pname").value.trim(), price: priceNum, cat: catVal, sold_out: $("psold").checked };
   if (!row.name) { err.textContent = "ناوی بەرهەم پێویستە."; err.hidden = false; return; }
+  if ($("pcatsel").value === "__new" && !catVal) { err.textContent = "ناوی جۆرە نوێیەکە بنووسە."; err.hidden = false; return; }
   if (!isFinite(priceNum) || priceNum < 0) { err.textContent = "نرخ هەڵەیە."; err.hidden = false; return; }
   var sess = await sb.auth.getSession();
   if (!sess.data || !sess.data.session) { isAdmin = false; closeModal(); renderAdminUi(); toast("دووبارە بچۆ ژوورەوە"); return; }
@@ -723,6 +805,8 @@ document.addEventListener("click", function (e) {
     if (b.dataset.armed) { deleteProduct(d.del); }
     else { b.dataset.armed = "1"; b.textContent = "دڵنیایت؟"; setTimeout(function () { b.removeAttribute("data-armed"); b.textContent = "سڕینەوە"; }, 3000); }
   }
+  else if (d.catsave) { renameCat(Number(d.catsave)); }
+  else if (d.catdel) { deleteCat(Number(d.catdel), b); }
   else if ("close" in d) { closeModal(); }
 });
 document.addEventListener("submit", function (e) {
@@ -743,6 +827,10 @@ $("cnote").addEventListener("input", renderCart);
 $("caddr").addEventListener("input", renderCart);
 $("order").addEventListener("click", function (e) { if (this.getAttribute("aria-disabled") === "true") e.preventDefault(); });
 $("newProduct").addEventListener("click", function () { openProductForm(null); });
+$("manageCats").addEventListener("click", openCatManager);
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.id === "pcatsel") { var n = $("pcat"); n.hidden = e.target.value !== "__new"; if (!n.hidden) n.focus(); }
+});
 $("adminBtn").addEventListener("click", async function () {
   if (isAdmin) { await sb.auth.signOut(); isAdmin = false; renderAdminUi(); toast("چوویتە دەرەوە"); }
   else { openLogin(); }
@@ -769,6 +857,8 @@ $("copy").addEventListener("click", function () {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
 });
 
+window.addEventListener("hashchange", function () { showOrderView(); });
+
 /* ===== Start ===== */
 (async function start() {
   if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
@@ -777,10 +867,11 @@ $("copy").addEventListener("click", function () {
   $("adminBtn").hidden = !sb;
   load();
   try { initStore(); } catch (e) {}
-  if (!sb) { await refresh(); return; }
+  if (!sb) { await refresh(); showOrderView(); return; }
   try { var s = await sb.auth.getSession(); isAdmin = !!(s.data && s.data.session); } catch (e) {}
   await refresh();
   renderAdminUi();
+  showOrderView();
 })();
 
 </script>
